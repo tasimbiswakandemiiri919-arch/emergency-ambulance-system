@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Assign Ambulance to Booking #{{ booking.booking_id }}</h2>
+<form method="post" class="form">
+  <label>Select Ambulance
+    <select name="ambulance_id" required>
+      {% for a in ambulances %}
+        <option value="{{ a.ambulance_id }}">#{{ a.ambulance_id }} {{ a.vehicle_number }} ({{ a.transport_type }})</option>
+      {% endfor %}
+    </select>
+  </label>
+  <button class="btn primary" type="submit">Assign & Dispatch</button>
+</form>
+{% endblock %}

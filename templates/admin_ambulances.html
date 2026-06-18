@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Ambulances</h2>
+{% if message %}<div class="flash success">{{ message }}</div>{% endif %}
+<form method="post" class="form">
+  <h3>Add New Ambulance</h3>
+  <label>Vehicle Number<input name="vehicle_number" required></label>
+  <label>Transport Type
+    <select name="transport_type" required>
+      <option>Road</option>
+      <option>Air</option>
+    </select>
+  </label>
+  <label>Status
+    <select name="status">
+      <option>Available</option>
+      <option>Dispatched</option>
+      <option>Maintenance</option>
+      <option>In Transit</option>
+    </select>
+  </label>
+  <label>Current Location<input name="current_location" required></label>
+  <button class="btn" type="submit">Add Ambulance</button>
+</form>
+<table class="table">
+  <thead><tr><th>ID</th><th>Vehicle</th><th>Type</th><th>Status</th><th>Location</th><th>Update</th></tr></thead>
+  <tbody>
+  {% for a in ambulances %}
+    <tr>
+      <td>{{ a.ambulance_id }}</td>
+      <td>{{ a.vehicle_number }}</td>
+      <td>{{ a.transport_type }}</td>
+      <td>{{ a.status }}</td>
+      <td>{{ a.current_location }}</td>
+      <td>
+        <form method="post" action="{{ url_for('admin_update_ambulance', ambulance_id=a.ambulance_id) }}" class="inline-form">
+          <select name="status">
+            <option {% if a.status=='Available' %}selected{% endif %}>Available</option>
+            <option {% if a.status=='Dispatched' %}selected{% endif %}>Dispatched</option>
+            <option {% if a.status=='Maintenance' %}selected{% endif %}>Maintenance</option>
+            <option {% if a.status=='In Transit' %}selected{% endif %}>In Transit</option>
+          </select>
+          <input name="current_location" value="{{ a.current_location }}"/>
+          <button class="btn" type="submit">Save</button>
+        </form>
+      </td>
+    </tr>
+  {% else %}
+    <tr><td colspan="6">No ambulances</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

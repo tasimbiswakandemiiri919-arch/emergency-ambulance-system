@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Users</h2>
+<form method="get" class="form inline-form">
+  <input name="q" placeholder="Search username/email" value="{{ q }}"/>
+  <button class="btn" type="submit">Search</button>
+</form>
+<table class="table">
+  <thead><tr><th>ID</th><th>Username</th><th>Email</th><th>Name</th><th>Phone</th><th>Admin</th></tr></thead>
+  <tbody>
+  {% for u in users %}
+    <tr>
+      <td>{{ u.user_id }}</td>
+      <td>{{ u.username }}</td>
+      <td>{{ u.email }}</td>
+      <td>{{ u.full_name }}</td>
+      <td>{{ u.phone_number }}</td>
+      <td>{{ 'Yes' if u.is_admin else 'No' }}</td>
+    </tr>
+  {% else %}
+    <tr><td colspan="6">No users</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

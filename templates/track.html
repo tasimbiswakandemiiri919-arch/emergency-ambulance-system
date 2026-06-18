@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Track Ambulance</h2>
+<form method="post" class="form">
+  <label>Booking ID<input name="booking_id" required></label>
+  <button class="btn" type="submit">Track</button>
+</form>
+{% if booking %}
+<div class="card">
+  <div><strong>Status:</strong> {{ booking.current_status }}</div>
+  <div><strong>ETA:</strong> {{ booking.estimated_arrival or 'TBD' }}</div>
+  <div><strong>Ambulance:</strong> {{ booking.ambulance_id or 'Not assigned' }} ({{ booking.transport_type or 'N/A' }})</div>
+  <div id="map" class="map">Map loading...</div>
+</div>
+<script>
+  window.startTracking && window.startTracking({{ booking.booking_id | tojson }});
+</script>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Admin Dashboard</h2>
+<div class="grid-3">
+  <div class="card">Pending Bookings: {{ stats.pending }}</div>
+  <div class="card">Active (Dispatched/Confirmed): {{ stats.dispatched }}</div>
+  <div class="card">Available Ambulances: {{ stats.available_ambulances }}</div>
+</div>
+<div class="admin-links">
+  <a class="btn" href="{{ url_for('admin_pending_bookings') }}">View Pending Bookings</a>
+  <a class="btn" href="{{ url_for('admin_ambulances') }}">Manage Ambulances</a>
+  <a class="btn" href="{{ url_for('admin_active_bookings') }}">Active Bookings</a>
+  <a class="btn" href="{{ url_for('admin_users') }}">Users</a>
+</div>
+{% endblock %}

@@ -1,0 +1,39 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Book Ambulance</h2>
+<div class="form-card">
+  <form method="post" class="form">
+    <div class="row">
+      <label>Transport Type
+        <select class="select" name="transport_type" required>
+          <option value="Road">Road</option>
+          <option value="Air">Air</option>
+        </select>
+      </label>
+      <label>Emergency Type
+        <select class="select" name="emergency_type" required>
+          <option>Organ Transplant</option>
+          <option>Heart Failure</option>
+          <option>Trauma</option>
+          <option>Respiratory Distress</option>
+          <option>Stroke</option>
+        </select>
+      </label>
+    </div>
+    <div class="row">
+      <label>Pickup Location<input class="input" name="pickup_location" placeholder="Enter pickup address or landmark" required></label>
+      <label>Destination<input class="input" name="destination" placeholder="Hospital/Facility" required></label>
+    </div>
+    <label>Medical Problem<textarea class="input" name="medical_problem" placeholder="Describe the primary issue (e.g., chest pain, trauma)" required></textarea></label>
+    <label>Patient History<textarea class="input" name="patient_history" placeholder="Relevant history: Diabetic, Asthmatic, Allergies, meds"></textarea></label>
+    <div class="actions">
+      <button class="btn primary" type="submit">Book Ambulance</button>
+      <a class="btn ghost" href="{{ url_for('track') }}">Track a Booking</a>
+    </div>
+    <p class="hint">After booking, an MOH dispatcher will assign the nearest suitable ambulance.</p>
+  </form>
+  <div class="payment-placeholder" style="margin-top:12px">
+    <button class="btn danger">Proceed to Secure Payment</button>
+  </div>
+</div>
+{% endblock %}

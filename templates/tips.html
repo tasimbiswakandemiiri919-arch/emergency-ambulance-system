@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Emergency Study Tips</h2>
+<div class="tips">
+  <button class="btn tip-btn yellow" onclick="showTip('diabetic')">Diabetic Emergency</button>
+  <button class="btn tip-btn yellow" onclick="showTip('asthma')">Asthmatic Attack</button>
+  <button class="btn tip-btn yellow" onclick="showTip('burn')">Burns</button>
+  <button class="btn tip-btn yellow" onclick="showTip('stroke')">Stroke</button>
+  <button class="btn tip-btn yellow" onclick="showTip('trauma')">Trauma</button>
+</div>
+<div id="tip-content" class="card"></div>
+<h3 id="pediatric">Pediatric Emergency Information</h3>
+<p>Keep a list of medications, allergies, and conditions for your child. Stay calm and follow dispatcher instructions.</p>
+{% endblock %}

@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero banner bg-health">
+  <div class="overlay"></div>
+  <div class="container content">
+    <h1>Emergency Ambulance & Patient Care</h1>
+    <p>Rapid response road and air ambulances, administered by the Ministry of Health.</p>
+    <div class="hero-actions">
+      {% if session.get('user_id') %}
+        <a class="btn primary" href="{{ url_for('book') }}">Book Ambulance</a>
+      {% else %}
+        <a class="btn" href="{{ url_for('login') }}">Login</a>
+        <a class="btn" href="{{ url_for('register') }}">Register</a>
+      {% endif %}
+      <a class="btn ghost" href="{{ url_for('track') }}">Track Ambulance</a>
+      <a class="btn ghost" href="{{ url_for('services') }}">Our Care Services</a>
+    </div>
+  </div>
+</section>
+<section class="grid-3">
+  <div class="card em">
+    <h3>Road Transport</h3>
+    <p>Rapid response road ambulances equipped for critical care.</p>
+  </div>
+  <div class="card em">
+    <h3>Air Transport</h3>
+    <p>Air ambulance services for time-sensitive transfers.</p>
+  </div>
+  <div class="card em">
+    <h3>Ministry of Health</h3>
+    <p>This service is managed and administered by the MOH.</p>
+    <a class="link" href="{{ url_for('moh') }}">Learn more</a>
+  </div>
+</section>
+<section class="hero banner bg-ambulance">
+  <div class="overlay"></div>
+  <div class="container content">
+    <h2>Trained Emergency Professionals</h2>
+    <p>Our teams coordinate care end-to-end: dispatch, en-route stabilization, and safe handover.</p>
+  </div>
+</section>
+{% endblock %}

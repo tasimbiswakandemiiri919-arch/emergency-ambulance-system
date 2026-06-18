@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Create Your Account</h2>
+<div class="form-card">
+  <form method="post" class="form">
+    <div class="row">
+      <label>Full Name<input class="input" name="full_name" placeholder="e.g. Jane Doe"></label>
+      <label>Phone Number<input class="input" name="phone_number" placeholder="e.g. +1 555 123 4567"></label>
+    </div>
+    <label>Email<input class="input" type="email" name="email" placeholder="you@example.com" required></label>
+    <div class="row">
+      <label>Username<input class="input" name="username" placeholder="Choose a username" required></label>
+      <label>Password<input class="input" type="password" name="password" placeholder="Create a strong password" required></label>
+    </div>
+    <div class="actions">
+      <button class="btn primary" type="submit">Register</button>
+      <a class="btn ghost" href="{{ url_for('login') }}">I already have an account</a>
+    </div>
+  </form>
+  <p class="hint">Your information is kept secure and used only for ambulance booking and care coordination.</p>
+  </div>
+{% endblock %}

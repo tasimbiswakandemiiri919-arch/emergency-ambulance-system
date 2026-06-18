@@ -1,0 +1,47 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero banner bg-ambulance">
+  <div class="overlay"></div>
+  <div class="container content">
+    <h2>Our Care Services</h2>
+    <p>Pediatric and senior-focused transport with specialized equipment and trained professionals.</p>
+  </div>
+  </section>
+
+<div class="grid-2" style="margin-top:16px">
+  <div class="card em">
+    <h3>Children Services (Pediatric Care)</h3>
+    <p>Specialized care for children and infants during transport.</p>
+    <div class="images" style="margin-bottom:8px">
+      <img alt="Pediatric care" src="https://images.unsplash.com/photo-1580281667316-a9b64f3080a7?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTJ8fHBlZGlhdHJpY3xlbnwwfHwwfHx8MA%3D%3D&auto=format&fit=crop&q=60&w=500" style="width:100%;border-radius:8px"/>
+    </div>
+    <button class="btn" onclick="toggleDetail('peds')">Learn More</button>
+    <div id="peds" class="detail hidden">
+      <ul>
+        <li>Child-specific equipment (nebulizers, pediatric masks, infant warmers)</li>
+        <li>Staff trained in pediatric life support</li>
+        <li><a class="link" href="{{ url_for('tips') }}#pediatric">Pediatric Emergency Information</a></li>
+      </ul>
+      <div class="images">
+        <div class="img ph">Pediatrician 1</div>
+        <div class="img ph">Pediatrician 2</div>
+      </div>
+    </div>
+  </div>
+  <div class="card em">
+    <h3>Senior Care Services (Geriatric Care)</h3>
+    <p>Comfort-focused vehicles and staff trained for geriatric needs.</p>
+    <div class="images" style="margin-bottom:8px">
+      <img alt="Senior care" src="https://images.unsplash.com/photo-1568337339884-18892057f7cf?ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MTJ8fFNlbmlvciUyMGNhcmV8ZW58MHx8MHx8fDA%3D&auto=format&fit=crop&q=60&w=500" style="width:100%;border-radius:8px"/>
+    </div>
+    <button class="btn" onclick="toggleDetail('geriatric')">Learn More</button>
+    <div id="geriatric" class="detail hidden">
+      <ul>
+        <li>Larger vehicles with easy-access stretchers</li>
+        <li>On-board monitoring for chronic conditions</li>
+        <li>Gentle transfer protocols</li>
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}

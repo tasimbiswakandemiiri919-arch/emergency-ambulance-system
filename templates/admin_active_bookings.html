@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>Active Bookings</h2>
+<table class="table">
+  <thead><tr><th>ID</th><th>Status</th><th>ETA</th><th>Update</th></tr></thead>
+  <tbody>
+  {% for b in bookings %}
+    <tr>
+      <td>{{ b.booking_id }}</td>
+      <td>{{ b.current_status }}</td>
+      <td>{{ b.estimated_arrival or 'TBD' }}</td>
+      <td>
+        <form method="post" action="{{ url_for('admin_update_booking', booking_id=b.booking_id) }}" class="inline-form">
+          <select name="status">
+            <option {% if b.current_status=='Dispatched' %}selected{% endif %}>Dispatched</option>
+            <option {% if b.current_status=='Confirmed' %}selected{% endif %}>Confirmed</option>
+            <option {% if b.current_status=='In Transit' %}selected{% endif %}>In Transit</option>
+            <option {% if b.current_status=='Arrived' %}selected{% endif %}>Arrived</option>
+            <option {% if b.current_status=='Complete' %}selected{% endif %}>Complete</option>
+            <option {% if b.current_status=='Cancelled' %}selected{% endif %}>Cancelled</option>
+          </select>
+          <input name="estimated_arrival" placeholder="YYYY-MM-DD HH:MM:SS" value="{{ b.estimated_arrival }}" />
+          <button class="btn" type="submit">Save</button>
+        </form>
+      </td>
+    </tr>
+  {% else %}
+    <tr><td colspan="4">No active bookings</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MOH Ambulance System</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <style>
+    *{box-sizing:border-box}
+body{margin:0;font-family:system-ui,Segoe UI,Roboto,Arial,sans-serif;background:#f7fafc;color:#0b0b0b}
+.container{max-width:1000px;margin:0 auto;padding:16px}
+.site-header{background:#198754;color:#fff}
+.site-header .nav{display:flex;align-items:center;justify-content:space-between}
+.site-header a{color:#fff;margin:0 8px;text-decoration:none}
+.brand{font-weight:700}
+.site-footer{background:#111;color:#eee;padding:16px;margin-top:40px}
+.hero{padding:40px 0}
+.hero-actions .btn{margin-right:8px}
+.hero.banner{position:relative;padding:72px 0;color:#fff}
+.hero.banner .overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.45),rgba(0,0,0,.45))}
+.hero.banner .content{position:relative}
+.hero.banner h1{font-size:2rem;margin:0 0 8px}
+.hero.banner p{font-size:1.1rem;margin:0 0 16px}
+.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.card{background:#fff;border:1px solid #e2e8f0;border-radius:10px;padding:16px;box-shadow:0 8px 16px rgba(0,0,0,.04)}
+.card.em{border-color:#cde8d6}
+.form{display:grid;gap:12px;max-width:640px}
+.form .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form label{display:grid;gap:6px;font-size:.95rem;color:#0b0b0b}
+.form .hint{font-size:.8rem;color:#475569}
+.input,.select,textarea{padding:12px 12px;border:1px solid #cbd5e1;border-radius:8px;background:#fff;outline:none;transition:border-color .15s, box-shadow .15s}
+.input:focus,.select:focus,textarea:focus{border-color:#198754;box-shadow:0 0 0 3px rgba(25,135,84,.15)}
+.select{appearance:none}
+.form-card{background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:18px;box-shadow:0 10px 20px rgba(0,0,0,.05)}
+.form .actions{display:flex;gap:10px;align-items:center}
+.btn{display:inline-block;padding:10px 14px;border-radius:6px;border:1px solid #cbd5e1;background:#e9f5ef;color:#111;cursor:pointer}
+.btn.primary{background:#198754;border-color:#198754;color:#fff}
+.btn.admin{background:#0b0b0b;border-color:#0b0b0b;color:#fff}
+.btn.danger{background:#dc3545;border-color:#dc3545;color:#fff}
+.btn.ghost{background:#fff;border-color:#cbd5e1;color:#0b0b0b}
+.btn.block{display:block;width:100%}
+.btn:hover{filter:brightness(.98)}
+.link{color:#198754}
+.table{width:100%;border-collapse:collapse;background:#fff}
+.table th,.table td{border:1px solid #e2e8f0;padding:8px;text-align:left}
+.inline-form{display:flex;gap:8px;align-items:center}
+.flash-box{margin:12px 0}
+.flash{padding:10px;border-radius:6px;margin-bottom:6px}
+.flash.success{background:#d4edda;color:#155724;border:1px solid #c3e6cb}
+.flash.error{background:#f8d7da;color:#721c24;border:1px solid #f5c6cb}
+.detail.hidden{display:none}
+.images{display:flex;gap:8px;margin-top:8px}
+.img.ph{width:120px;height:80px;background:#e5e7eb;display:flex;align-items:center;justify-content:center;border-radius:6px}
+.map{height:240px;background:#e6f4ea;display:flex;align-items:center;justify-content:center;margin-top:8px;border-radius:6px}
+.yellow{background:#fde68a;border-color:#f59e0b}
+@media(max-width:768px){.grid-3{grid-template-columns:1fr}.grid-2{grid-template-columns:1fr}}
+
+/* Utility background images (royalty-free placeholders) */
+.bg-health{
+  background-image:url('https://media.gettyimages.com/id/1167229191/photo/zimbabwe-health-politics-mugabe.webp?s=2048x2048&w=gi&k=20&c=DxmKjbmEUxvQFIsnhqwnNQutjvV9epa5wo58uKVZeRo=');
+  background-size:cover;background-position:center center
+}
+.bg-ambulance{
+  background-image:url('https://media.gettyimages.com/id/1208282210/photo/zimbabwe-health-virus.jpg?s=2048x2048&w=gi&k=20&c=8mll4AkXtXdGTxf5HDUcoKV1vaxTeNbez752x4qBBMk=');
+  background-size:cover;background-position:center center
+}
+
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav">
+      <a class="brand" href="{{ url_for('index') }}">MOH EMS</a>
+      <nav>
+        <a href="{{ url_for('services') }}">Services</a>
+        <a href="{{ url_for('tips') }}">Emergency Tips</a>
+        <a href="{{ url_for('moh') }}">Ministry of Health</a>
+        {% if session.get('user_id') %}
+          <a href="{{ url_for('book') }}" class="btn primary">Book Ambulance</a>
+        {% endif %}
+        <a href="{{ url_for('track') }}">Track</a>
+        {% if session.get('is_admin') %}
+          <a href="{{ url_for('admin_dashboard') }}" class="btn admin">Admin Dashboard</a>
+          <a href="{{ url_for('logout') }}">Logout ({{ session.get('username') }})</a>
+        {% elif session.get('user_id') %}
+          <a href="{{ url_for('logout') }}">Logout ({{ session.get('username') }})</a>
+        {% else %}
+          <a href="{{ url_for('login') }}">Login</a>
+          <a href="{{ url_for('register') }}">Register</a>
+          <a href="{{ url_for('admin_login') }}">Admin</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+  <main class="container">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <div class="flash-box">
+          {% for category, message in messages %}
+            <div class="flash {{ category }}">{{ message }}</div>
+          {% endfor %}
+        </div>
+      {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div>Contact: health@moh.gov | +000-000-0000</div>
+      <div>
+        <a href="#">Facebook</a>
+        <a href="#">Twitter</a>
+        <a href="#">Instagram</a>
+      </div>
+    </div>
+  </footer>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

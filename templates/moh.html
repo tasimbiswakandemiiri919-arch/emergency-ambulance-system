@@ -1,0 +1,71 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero banner" style="background-image:url('https://www.zim.gov.zw/images/2019Cabinet/placeholder001.jpg');background-size:cover;background-position:center center">
+  <div class="overlay"></div>
+  <div class="container content">
+    <h2>Ministry of Health</h2>
+    <p>At the Ministry of Health, we are committed to ensuring that every Zimbabwean has access to quality healthcare services. Our dedicated team of health professionals works tirelessly to improve the health and wellbeing of our citizens.</p>
+    <a class="btn" data-toggle="modal" data-target="#ministryModal">Learn More</a>
+  </div>
+</section>
+<section class="container">
+  <div class="modal fade" id="ministryModal" tabindex="-1" aria-labelledby="ministryModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="ministryModalLabel">Ministry of Health</h5>
+          <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+            <span aria-hidden="true">&times;</span>
+          </button>
+        </div>
+        <div class="modal-body">
+          <img src="https://www.zim.gov.zw/images/themexpert/sections/healthcare.jpg" class="img-fluid" alt="Ministry of Health">
+          <p>The Ministry of Health is responsible for developing and implementing policies and strategies to improve the health and wellbeing of all Zimbabweans. We work closely with government departments, healthcare providers, and community organizations to ensure that the health needs of our citizens are met.</p>
+          <p>Our vision is a Zimbabwe where every citizen has access to quality healthcare services, regardless of their socio-economic status. We believe that by working together, we can achieve this goal and build a healthier, more prosperous Zimbabwe.</p>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn" data-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <h3>Our Mission</h3>
+  <p>At the Ministry of Health, we are committed to ensuring that every Zimbabwean has access to quality healthcare services. Our dedicated team of health professionals works tirelessly to improve the health and wellbeing of our citizens.</p>
+  <div class="row" style="display: flex; gap: 16px; flex-direction: row;">
+    <div class="col-md-4">
+      <div class="card" style="background-image:url('https://www.zim.gov.zw/images/2019Cabinet/placeholder001.jpg');background-size:cover;background-position:center center">
+        <div class="card-body">
+          <h5 class="card-title">Healthcare Services</h5>
+          <p class="card-text">Browse through the various healthcare services offered by the Ministry of Health.</p>
+          <a href="{{ url_for('services') }}" class="btn btn-primary">Go somewhere</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card" style="background-image:url('https://www.zim.gov.zw/images/themexpert/sections/healthcare.jpg');background-size:cover;background-position:center center">
+        <div class="card-body">
+          <h5 class="card-title">Book an Ambulance</h5>
+          <p class="card-text">Need an ambulance service? Book an ambulance right here.</p>
+          <a href="{{ url_for('book') }}" class="btn btn-primary">Go somewhere</a>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card" style="background-image:url('https://www.zim.gov.zw/images/themexpert/sections/healthcare.jpg');background-size:cover;background-position:center center">
+        <div class="card-body">
+          <h5 class="card-title">Emergency Study Tips</h5>
+          <p class="card-text">Get tips on emergency situations and how to cope with them.</p>
+          <a href="{{ url_for('tips') }}" class="btn btn-primary">Go somewhere</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+    .card-body {
+        color: white;
+        background-color: #17302481;
+    }
+</style>
+{% endblock %}

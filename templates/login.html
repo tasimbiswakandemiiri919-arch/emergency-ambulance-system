@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<h2>User Login</h2>
+<div class="form-card">
+  <form method="post" class="form">
+    <label>Username<input class="input" name="username" placeholder="Enter your username" required></label>
+    <label>Password<input class="input" type="password" name="password" placeholder="Enter your password" required></label>
+    <div class="actions">
+      <button class="btn primary" type="submit">Login</button>
+      <a class="btn ghost" href="{{ url_for('register') }}">Create account</a>
+    </div>
+  </form>
+  <p class="hint">For emergencies, dial your local emergency number immediately.</p>
+</div>
+{% endblock %}
